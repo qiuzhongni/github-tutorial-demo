@@ -1,0 +1,30 @@
+name: CI Demo
+
+on:
+  push:
+    branches: [main, feature/hello-ci]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: 构建检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 模拟构建
+        run: |
+          echo "正在构建项目..."
+          echo "构建成功 ✅"
+
+  test:
+    name: 测试检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 模拟测试
+        run: |
+          echo "正在运行测试..."
+          echo "3 个测试全部通过 ✅"
