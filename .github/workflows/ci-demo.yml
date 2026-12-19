@@ -28,11 +28,3 @@ jobs:
         run: |
           echo "正在运行测试..."
           echo "3 个测试全部通过 ✅"
-      - name: 故意失败的测试（演示排错）
-        run: |
-          echo "运行测试用例 test_addition..."
-          EXPECTED=5
-          ACTUAL=3
-          echo "断言失败: expected $EXPECTED but got $ACTUAL"
-          echo "  at test_addition (tests/math.test.js:12:7)"
-          exit 1
